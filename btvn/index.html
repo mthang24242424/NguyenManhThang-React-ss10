@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Airline Manager</title>
+</head>
+<body>
+  <script src="./dist/index.js"></script> 
+  <script>
+    function showMenu() {
+      const choice = prompt(
+        "===== MENU QUẢN LÝ HÃNG HÀNG KHÔNG =====\n" +
+        "1. Thêm hành khách mới\n" +
+        "2. Thêm chuyến bay mới\n" +
+        "3. Tạo giao dịch đặt vé\n" +
+        "4. Hủy giao dịch đặt vé\n" +
+        "5. Hiển thị danh sách chuyến bay còn trống\n" +
+        "6. Hiển thị danh sách vé đã đặt của 1 hành khách\n" +
+        "7. Tính tổng doanh thu\n" +
+        "8. Đếm số lượng chuyến bay nội địa/quốc tế\n" +
+        "9. Cập nhật giờ bay\n" +
+        "10. Xem danh sách hành khách của chuyến bay\n" +
+        "0. Thoát\n" +
+        "=========================================\n" +
+        "Mời chọn chức năng:"
+      );
+
+      if (choice === null) {
+        alert("Bạn đã hủy menu!");
+        return;
+      }
+
+      const choiceNum = parseInt(choice);
+
+      switch (choiceNum) {
+        case 1:
+          addPassengerUI();
+          break;
+        case 2:
+          addFlightUI();
+          break;
+        case 3:
+          createBookingUI();
+          break;
+        case 4:
+          cancelBookingUI();
+          break;
+        case 5:
+          listAvailableFlightsUI();
+          break;
+        case 6:
+          listBookingsByPassengerUI();
+          break;
+        case 7:
+          calculateTotalRevenueUI();
+          break;
+        case 8:
+          countFlightsByTypeUI();
+          break;
+        case 9:
+          updateFlightTimeUI();
+          break;
+        case 10:
+          getFlightPassengerListUI();
+          break;
+        case 0:
+          alert("✅ Thoát chương trình!");
+          return;
+        default:
+          alert("Chọn sai! Vui lòng chọn lại.");
+      }
+    }
+
+    showMenu();
+  </script>
+</body>
+</html>
